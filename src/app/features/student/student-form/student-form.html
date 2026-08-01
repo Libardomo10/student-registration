@@ -1,0 +1,44 @@
+<p-toast></p-toast>
+
+<p-card [header]="isEditMode ? 'Edit Student' : 'Student Registration'">
+    <form [formGroup]="form" class="p-fluid">
+
+        <div class="field">
+            <label>Full name</label>
+            <input pInputText formControlName="fullName">
+        </div>
+
+        <div class="field">
+            <label>Email</label>
+            <input pInputText formControlName="email">
+        </div>
+
+        <div class="field">
+            <label>Subjects (select 3)</label>
+
+            <p-multiSelect [options]="subjects" optionLabel="name" optionValue="id" formControlName="subjectIds"
+                [filter]="true" placeholder="Select subjects">
+
+                <ng-template let-subject pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <span class="font-medium">{{ subject.name }}</span>
+                        <span class="text-sm text-gray-500"> - {{ subject.teacher }}</span>
+                    </div>
+                </ng-template>
+
+                <ng-template let-subject pTemplate="selectedItem">
+                    <span>{{ subject.name }} - {{ subject.teacher }}</span>
+                </ng-template>
+
+            </p-multiSelect>
+        </div>
+
+        <div class="flex gap-2 mt-3">
+            <button pButton [label]="isEditMode ? 'Update' : 'Save'"
+                [icon]="isEditMode ? 'pi pi-refresh' : 'pi pi-check'" (click)="save()">
+            </button>
+            <button pButton label="Cancel" icon="pi pi-times" severity="secondary" (click)="cancel()"></button>
+        </div>
+
+    </form>
+</p-card>
